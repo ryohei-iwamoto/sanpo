@@ -1,141 +1,462 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+
+/* --- カテゴリ選択トグル --- */
+.toggles {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  user-select: none;
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  border: 3px solid transparent;
+  opacity: 0.45;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+.toggle input {
+  display: none;
+}
+
+.toggleActive {
+  opacity: 1;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.togglePlace {
+  background: var(--card-place);
+  color: #fff;
+}
+
+.toggleMission {
+  background: var(--card-mission);
+  color: #fff;
+}
+
+.toggleConstraint {
+  background: var(--card-constraint);
+  color: #333;
+}
+
+/* --- ガチャボタン --- */
+.gachaBtn {
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 900;
+  padding: 16px 48px;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px var(--card-shadow);
+  transition: all 0.2s;
+  margin-bottom: 32px;
+}
+
+.gachaBtn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.gachaBtn:active {
+  transform: scale(0.97);
+}
+
+.gachaBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- 結果カード --- */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.card {
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px var(--card-shadow);
+  text-align: center;
+  animation: cardAppear 0.4s ease-out both;
+}
+
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.15s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cardLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+
+.cardText {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.cardPlace {
+  background: var(--card-place);
+  color: #fff;
+}
+
+.cardMission {
+  background: var(--card-mission);
+  color: #fff;
+}
+
+.cardConstraint {
+  background: var(--card-constraint);
+  color: #333;
+}
+
+/* --- 個別回し直しボタン --- */
+.reSpinBtn {
+  margin-top: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.35);
+  color: inherit;
+  transition: all 0.2s;
+}
+
+.reSpinBtn:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* --- アクションボタン --- */
+.actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.retryBtn {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  background: #fff;
+  color: var(--accent);
+  border: 3px solid var(--accent);
+  transition: all 0.2s;
+}
+
+.retryBtn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.achieveBtn {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  background: #27ae60;
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.achieveBtn:hover {
+  background: #219a52;
+}
+
+/* --- 履歴リンク --- */
+.historyLink {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 2px 8px var(--card-shadow);
+  transition: all 0.2s;
+}
+
+.historyLink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--card-shadow);
+}
+
+/* --- カメラモーダル --- */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.modal h2 {
+  font-size: 1.2rem;
+}
+
+.preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.fileInput {
+  width: 100%;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.saveBtn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  background: #27ae60;
+  color: #fff;
+}
+
+.saveBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.cancelBtn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* --- 下部リンク --- */
+.bottomLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.editButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.editBtn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  opacity: 0.7;
+}
+
+.editBtn:hover {
+  opacity: 1;
+}
+
+/* --- お題編集モーダル --- */
+.editModal {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 80dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editModal h2 {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.addRow {
+  display: flex;
   gap: 8px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.addInput {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.addInput:focus {
+  border-color: var(--accent);
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.addBtn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: all 0.2s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+.addBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+.itemList {
+  list-style: none;
+  overflow-y: auto;
+  max-height: 40dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+.itemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f7f7f7;
+  border-radius: 8px;
+}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.itemText {
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.itemDeleteBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.itemDeleteBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.editModalFooter {
+  display: flex;
+  gap: 10px;
+}
+
+.resetBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f0f0f0;
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.resetBtn:hover {
+  background: #ddd;
+}
+
+.closeBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+/* --- empty state --- */
+.empty {
+  text-align: center;
+  color: #999;
+  font-size: 1rem;
+  margin: 40px 0;
+  line-height: 1.8;
 }
