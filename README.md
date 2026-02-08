@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# さんぽガチャ 🎰🚶
 
-## Getting Started
+**「今日どこ行く？」をガチャで決める、偶然の冒険アプリ**
 
-First, run the development server:
+> ボードゲーム「ドロッセルマイヤーさんのさんぽ神」にインスパイアされた、日常を冒険に変えるWebアプリです。
+> 「場所」「ミッション」「しばり」の3軸をランダムに組み合わせて、いつもの散歩を予測不能な体験に変えます。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+🔗 **Live Demo**: [https://sanpo-eight.vercel.app](https://sanpo-eight.vercel.app)
+
+---
+
+## どんなアプリ？
+
+ボタンひとつで「行き先」「やること」「縛り条件」がランダムに決まります。
+
+例えば...
+
+> 📍 **降りたことないバス停で降りて**
+> 🎯 **エモい写真を撮ろう**
+> ⛓️ **制限時間5分**
+
+こんなお題が飛び出してきます。達成したら証拠写真を撮って記録。あなただけの冒険アルバムが出来上がります。
+
+---
+
+## 主な機能
+
+### 🎰 ガチャシステム
+- **3軸のランダム抽選** — 場所 × ミッション × しばり
+- **カテゴリ選択** — 好きな軸だけ回せるトグル機能
+- **個別リスピン** — 1枚だけ引き直しも可能
+- **カード出現アニメーション** — 結果がポップアップ演出で登場
+
+### 📷 達成記録
+- **カメラ撮影 or ギャラリー選択** — スマホカメラで直接撮影、または既存の写真から選択
+- **自動画像圧縮** — クライアント側でリサイズ＆圧縮してからアップロード
+- **達成履歴一覧** — 過去の冒険を写真付きで振り返り
+
+### ✏️ お題カスタマイズ
+- **カード追加・削除** — 自分だけのオリジナルお題を追加
+- **初期状態リセット** — いつでもデフォルトに戻せる
+- **全端末同期** — どのデバイスからでも同じお題セットを共有
+
+---
+
+## 技術スタック
+
+| レイヤー | 技術 |
+|---------|------|
+| **フレームワーク** | Next.js 16 (App Router) |
+| **UI** | React 19 + CSS Modules |
+| **データベース** | Vercel Postgres (PostgreSQL) |
+| **画像ストレージ** | Vercel Blob (CDN配信) |
+| **ホスティング** | Vercel |
+
+### アーキテクチャのポイント
+
+- **App Router + Route Handlers** — RESTful な API 設計（`/api/cards`, `/api/history`, `/api/upload`）
+- **サーバーサイドDB初期化** — 初回アクセス時にテーブル自動作成＋デフォルトデータのシード。トランザクション＋テーブルロックで並行リクエストの重複シードを防止
+- **クライアント画像圧縮** — Canvas API で最大1200px にリサイズ、JPEG 品質0.7 に圧縮してからアップロード。通信量を削減しつつ実用的な画質を維持
+- **認証なしのシンプル設計** — 個人・少人数利用を想定し、認証レイヤーを省略。共有データベースで全端末からアクセス可能
+
+---
+
+## プロジェクト構成
+
+```
+src/
+├── app/
+│   ├── page.js              # メインページ（ガチャUI）
+│   ├── page.module.css       # メインページのスタイル
+│   ├── layout.js             # ルートレイアウト
+│   ├── globals.css           # グローバルスタイル・CSS変数
+│   ├── history/
+│   │   ├── page.js           # 達成履歴ページ
+│   │   └── page.module.css
+│   └── api/
+│       ├── cards/
+│       │   ├── route.js      # GET: カード一覧 / POST: カード追加
+│       │   ├── [id]/route.js # DELETE: カード削除
+│       │   └── reset/route.js# POST: カテゴリリセット
+│       ├── history/
+│       │   ├── route.js      # GET: 履歴一覧 / POST: 履歴追加
+│       │   └── [id]/route.js # DELETE: 履歴削除
+│       └── upload/
+│           └── route.js      # POST: 画像アップロード
+├── data/
+│   └── cards.js              # デフォルトのお題データ
+└── lib/
+    ├── db.js                 # DB接続・テーブル初期化
+    └── compressImage.js      # クライアント側画像圧縮
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## セットアップ
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 必要なもの
+- Node.js 18+
+- Vercel アカウント（Postgres + Blob Store）
 
-## Learn More
+### 手順
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# リポジトリをクローン
+git clone <repository-url>
+cd sanpo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 依存関係のインストール
+npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Vercel の環境変数を取得
+vercel env pull .env.local
 
-## Deploy on Vercel
+# 開発サーバーを起動
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 環境変数
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| 変数名 | 説明 |
+|--------|------|
+| `DATABASE_URL` | PostgreSQL 接続文字列 |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob のアクセストークン |
+
+---
+
+## デフォルトのお題（抜粋）
+
+### 📍 場所
+> 降りたことないバス停で降りて / 雲の流れる方向に歩いて / 聞こえてくる音の方向に進んで / 一番近い川まで歩いて ...
+
+### 🎯 ミッション
+> エモい写真を撮ろう / 変なポーズで写真を撮ろう / 60秒間目を閉じて音を数えよう / 好きだった駄菓子を買おう ...
+
+### ⛓️ しばり
+> 制限時間5分 / 後ろ向きで歩こう / スマホを見ないで / スキップで移動しよう / しばりなし！ ...
+
+全62種類のお題を収録。自由にカスタマイズも可能です。
+
+---
+
+## ライセンス
+
+MIT

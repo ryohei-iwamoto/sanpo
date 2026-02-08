@@ -1,7 +1,7 @@
 .container {
   max-width: 480px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 16px 12px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -9,35 +9,38 @@
 }
 
 .title {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 900;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
   letter-spacing: 0.05em;
 }
 
 /* --- カテゴリ選択トグル --- */
 .toggles {
   display: flex;
-  gap: 10px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
   justify-content: center;
+  width: 100%;
 }
 
 .toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  padding: 6px 4px;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 700;
   transition: all 0.2s;
   user-select: none;
   cursor: pointer;
   border: 3px solid transparent;
   opacity: 0.45;
+  white-space: nowrap;
 }
 
 .toggle input {
@@ -68,13 +71,13 @@
 .gachaBtn {
   background: var(--accent);
   color: #fff;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 900;
-  padding: 16px 48px;
+  padding: 12px 40px;
   border-radius: 999px;
   box-shadow: 0 4px 16px var(--card-shadow);
   transition: all 0.2s;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
 }
 
 .gachaBtn:hover {
@@ -96,14 +99,14 @@
 .results {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   width: 100%;
-  margin-bottom: 28px;
+  margin-bottom: 14px;
 }
 
 .card {
   border-radius: var(--radius);
-  padding: 20px 24px;
+  padding: 14px 16px;
   box-shadow: 0 4px 12px var(--card-shadow);
   text-align: center;
   animation: cardAppear 0.4s ease-out both;
@@ -125,16 +128,16 @@
 }
 
 .cardLabel {
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
   opacity: 0.7;
 }
 
 .cardText {
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   font-weight: 900;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 .cardPlace {
@@ -154,10 +157,10 @@
 
 /* --- 個別回し直しボタン --- */
 .reSpinBtn {
-  margin-top: 10px;
-  padding: 6px 16px;
+  margin-top: 6px;
+  padding: 4px 14px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.35);
   color: inherit;
@@ -171,16 +174,16 @@
 /* --- アクションボタン --- */
 .actions {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
 }
 
 .retryBtn {
   flex: 1;
-  padding: 14px;
+  padding: 10px;
   border-radius: var(--radius);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   background: #fff;
   color: var(--accent);
@@ -195,9 +198,9 @@
 
 .achieveBtn {
   flex: 1;
-  padding: 14px;
+  padding: 10px;
   border-radius: var(--radius);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   background: #27ae60;
   color: #fff;
@@ -211,11 +214,12 @@
 /* --- 履歴リンク --- */
 .historyLink {
   display: inline-block;
-  margin-top: 8px;
-  padding: 10px 24px;
+  margin-top: 4px;
+  padding: 8px 20px;
   border-radius: 999px;
   background: #fff;
   color: var(--text);
+  font-size: 0.85rem;
   font-weight: 700;
   box-shadow: 0 2px 8px var(--card-shadow);
   transition: all 0.2s;
@@ -261,8 +265,56 @@
   border-radius: 8px;
 }
 
-.fileInput {
+.hiddenInput {
+  display: none;
+}
+
+.photoChoices {
+  display: flex;
+  gap: 12px;
   width: 100%;
+}
+
+.photoChoiceBtn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border-radius: var(--radius);
+  background: #f7f7f7;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.photoChoiceBtn:hover {
+  background: #eee;
+  transform: scale(1.03);
+}
+
+.photoChoiceBtn:active {
+  transform: scale(0.97);
+}
+
+.photoChoiceIcon {
+  font-size: 2rem;
+}
+
+.changePhotoBtn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #f0f0f0;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.changePhotoBtn:hover {
+  background: #ddd;
 }
 
 .modalActions {
@@ -301,24 +353,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   width: 100%;
 }
 
 .editButtons {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
   justify-content: center;
+  width: 100%;
 }
 
 .editBtn {
-  padding: 6px 14px;
+  flex: 1;
+  padding: 5px 8px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 700;
   transition: all 0.2s;
   opacity: 0.7;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .editBtn:hover {
@@ -457,6 +512,6 @@
   text-align: center;
   color: #999;
   font-size: 1rem;
-  margin: 40px 0;
+  margin: 24px 0;
   line-height: 1.8;
 }

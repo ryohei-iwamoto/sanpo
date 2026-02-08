@@ -7,16 +7,21 @@ import { categoryLabels, categoryEmoji } from "../../data/cards";
 
 export default function HistoryPage() {
   const [history, setHistory] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem("sanpo-history") || "[]");
-    setHistory(data);
+    fetch("/api/history")
+      .then((r) => r.json())
+      .then(setHistory)
+      .catch(() => setHistory([]))
+      .finally(() => setLoading(false));
   }, []);
 
-  function deleteEntry(id) {
-    const updated = history.filter((h) => h.id !== id);
-    setHistory(updated);
-    localStorage.setItem("sanpo-history", JSON.stringify(updated));
+  async function deleteEntry(id) {
+    try {
+      await fetch(`/api/history/${id}`, { method: "DELETE" });
+      setHistory((prev) => prev.filter((h) => h.id !== id));
+    } catch {}
   }
 
   function formatDate(iso) {
@@ -39,7 +44,9 @@ export default function HistoryPage() {
         <h1 className={styles.title}>達成履歴</h1>
       </div>
 
-      {history.length === 0 ? (
+      {loading ? (
+        <p className={styles.empty}>読み込み中...</p>
+      ) : history.length === 0 ? (
         <p className={styles.empty}>
           まだ達成履歴がありません
           <br />
@@ -51,7 +58,7 @@ export default function HistoryPage() {
             <div key={entry.id} className={styles.entry}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={entry.photo}
+                src={entry.photo_url}
                 alt="達成写真"
                 className={styles.entryPhoto}
               />
